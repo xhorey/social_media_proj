@@ -601,9 +601,43 @@ def delete_post(request):
 
 @login_required(login_url='signin')
 def show_comments(request):
+
+    data = json.loads(request.body)
+    post_id = data.get('post_id')
+
+    post = get_object_or_404(Post, id=post_id)
+
+    comments_queryset = Comment.objects.filter(post=post)
+
+    load_more = data.get('load_more', False)
+
+    if load_more:
+        loaded_comments = data.get("loaded_comments_ids", [])
+        comments_queryset = comments_queryset.exclude(id__in=loaded_comments)
+
+
+    comments = list(
+        comments_queryset
+        .select_related('user', 'user__profile')
+        .order_by('-created_at')[:21]
+    )
+
+    has_more = len(comments) > 20
+    comments = comments[:20]
+
     return JsonResponse({
-            "status": "you suck"
-        })
+        "comments": [
+            {
+                "username": comment.user.username,
+                "profile_image": comment.user.profile.profileimg.url,
+                "text": comment.comment_text,
+                "created": comment.created_at.isoformat(),
+                "id": str(comment.id)
+            }
+            for comment in comments
+        ],
+        "has_more": has_more,
+    })
         
 
 

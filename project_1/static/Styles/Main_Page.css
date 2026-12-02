@@ -305,6 +305,8 @@ a {
     flex-direction: column;
     white-space: normal;
     color: var(--text-color);
+    overflow-wrap: anywhere;
+    min-width: 0;
 }
 
 .comment_username{
@@ -503,6 +505,23 @@ a {
 body.modal-open {
     overflow: hidden;
 }
+
+.load_more_comments_btn{
+    background-color: var(--buttons);
+    color: white;
+    border: none;
+    padding: 0.7em 1.5em;
+    border-radius: 999px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 40%;
+    text-align: center;
+    margin: 15px 0;
+    align-self: center;
+}
+
 .comment_section_header {
     text-align: center;
     margin: 0;
@@ -560,8 +579,11 @@ body.modal-open {
 }
 
 .all_comments {
+    display: flex;
     flex: 1;
     overflow-y: auto;
+
+    flex-direction: column;
 
     min-height: 0;
     padding: 10px;
